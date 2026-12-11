@@ -34,6 +34,16 @@ sem "error handling" "logging strategy"
 printf '%s\n' "auth flow" "rate limiting" | sem
 ```
 
+## Cloud smoke test
+
+Holly (a ChatGPT Dot) built and ran `sem` 0.1.0 on Linux x86-64 using the
+default MiniLM model. The test indexed six synthetic Markdown files in 1.35 s
+with the model already cached. The expected file ranked first for all three
+paraphrased queries, and editing one file re-embedded only that file.
+
+Known limitation in the tested version: a deletion-only update can leave the
+deleted file in search results. Run `sem index --full` to clear stale entries.
+
 ## Output modes
 
 ```sh
